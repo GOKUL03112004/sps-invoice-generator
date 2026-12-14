@@ -7,6 +7,8 @@ node_modules/
 *.user
 *.suo
 *.log
+*.tsbuildinfo
+NuGet.Config
 
 # Local database & transient invoice exports (keep master template PDF!)
 backend/App_Data/*.db*
