@@ -1,0 +1,24 @@
+# Build outputs & caches
+bin/
+obj/
+dist/
+.dotnet/
+node_modules/
+*.user
+*.suo
+*.log
+
+# Local database & transient invoice exports (keep master template PDF!)
+backend/App_Data/*.db*
+backend/App_Data/Storage/invoices/
+!backend/App_Data/Storage/master/
+!backend/App_Data/Storage/master/S P S ENTERPRISES Invoice 706.pdf
+
+# Test artifacts
+backend-tests/bin/
+backend-tests/obj/
+
+# Local env files
+.env
+.env.local
+.env.*.local
