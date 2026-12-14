@@ -1,0 +1,20 @@
+{
+  "name": "sps-invoice-generator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "cd frontend && npm install && npm run build"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "docx": "^9.5.1",
+    "pdfkit": "^0.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pdfkit": "^0.17.2",
+    "@vercel/node": "^5.3.0",
+    "typescript": "^5.6.3"
+  }
+}
