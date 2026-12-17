@@ -202,61 +202,50 @@ export function SpsInvoicePreview({ form, template, zoom = 'fit' }: SpsInvoicePr
                 <div className="py-2 px-2">Amount</div>
               </div>
 
-              {/* Table Body (Stretches to fill remaining height with continuous vertical borders) */}
-              <div className="grid grid-cols-[8%_48.5%_10%_14.5%_19%] flex-1 min-h-[260px] text-[14px]">
-                {/* Col 1: S.No */}
-                <div className="border-r border-black px-1 py-2">
-                  {form.particularsHeading.trim() && <div className="h-[26px]" />}
-                  {form.items.map((item) => (
-                    <div key={item.localId} className="text-center py-1.5 min-h-[30px]">
+              {/* Table Body (Each item is a synchronized horizontal row + trailing stretched borders) */}
+              <div className="flex-1 flex flex-col min-h-[260px] text-[14px]">
+                {form.particularsHeading.trim() && (
+                  <div className="grid grid-cols-[8%_48.5%_10%_14.5%_19%]">
+                    <div className="border-r border-black px-1 pt-2 pb-1" />
+                    <div className="border-r border-black px-3 pt-2 pb-1 font-bold underline">
+                      {form.particularsHeading}
+                    </div>
+                    <div className="border-r border-black px-1 pt-2 pb-1" />
+                    <div className="border-r border-black px-2 pt-2 pb-1" />
+                    <div className="px-2.5 pt-2 pb-1" />
+                  </div>
+                )}
+
+                {form.items.map((item, idx) => (
+                  <div
+                    key={item.localId}
+                    className="grid grid-cols-[8%_48.5%_10%_14.5%_19%]"
+                  >
+                    <div className="border-r border-black px-1 py-1.5 text-center leading-[1.38]">
                       {item.serialNumber}
                     </div>
-                  ))}
-                </div>
-
-                {/* Col 2: Particulars */}
-                <div className="border-r border-black px-3 py-2">
-                  {form.particularsHeading.trim() && (
-                    <div className="font-bold underline mb-1.5">{form.particularsHeading}</div>
-                  )}
-                  {form.items.map((item) => (
-                    <div
-                      key={item.localId}
-                      className="whitespace-pre-line py-1.5 min-h-[30px] leading-[1.38]"
-                    >
+                    <div className="border-r border-black px-3 py-1.5 whitespace-pre-line leading-[1.38]">
                       {item.particulars || '\u00A0'}
                     </div>
-                  ))}
-                </div>
-
-                {/* Col 3: Qty */}
-                <div className="border-r border-black px-1 py-2">
-                  {form.particularsHeading.trim() && <div className="h-[26px]" />}
-                  {form.items.map((item) => (
-                    <div key={item.localId} className="text-center py-1.5 min-h-[30px]">
+                    <div className="border-r border-black px-1 py-1.5 text-center leading-[1.38]">
                       {formatQuantity(item.quantity, item.unit)}
                     </div>
-                  ))}
-                </div>
-
-                {/* Col 4: Rate */}
-                <div className="border-r border-black px-2 py-2">
-                  {form.particularsHeading.trim() && <div className="h-[26px]" />}
-                  {form.items.map((item) => (
-                    <div key={item.localId} className="text-center py-1.5 min-h-[30px]">
+                    <div className="border-r border-black px-2 py-1.5 text-center leading-[1.38]">
                       {formatIndianCurrency(Number(item.rate) || 0)}
                     </div>
-                  ))}
-                </div>
-
-                {/* Col 5: Amount */}
-                <div className="px-2.5 py-2">
-                  {form.particularsHeading.trim() && <div className="h-[26px]" />}
-                  {form.items.map((item, idx) => (
-                    <div key={item.localId} className="text-right py-1.5 min-h-[30px]">
+                    <div className="px-2.5 py-1.5 text-right leading-[1.38]">
                       {formatIndianCurrency(totals.itemAmounts[idx] ?? 0)}
                     </div>
-                  ))}
+                  </div>
+                ))}
+
+                {/* Filler row to stretch continuous vertical borders down to totals */}
+                <div className="grid grid-cols-[8%_48.5%_10%_14.5%_19%] flex-1 min-h-[100px]">
+                  <div className="border-r border-black" />
+                  <div className="border-r border-black" />
+                  <div className="border-r border-black" />
+                  <div className="border-r border-black" />
+                  <div />
                 </div>
               </div>
             </div>

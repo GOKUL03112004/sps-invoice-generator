@@ -97,7 +97,7 @@ export function InvoiceEditorPage({
                     localId: it.id,
                     serialNumber: it.serialNumber,
                     particulars: it.particulars,
-                    quantity: it.quantity,
+                    quantity: it.quantity > 0 ? it.quantity : '',
                     unit: it.unit,
                     rate: it.rate,
                   }))
@@ -729,6 +729,7 @@ export function InvoiceEditorPage({
                               quantity: e.target.value === '' ? '' : Number(e.target.value),
                             })
                           }
+                          placeholder="Optional"
                           className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
                         />
                       </div>

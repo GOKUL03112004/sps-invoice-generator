@@ -62,6 +62,18 @@ AssertEqual(4968.00m, resIgst.IgstAmount, "IGST 18% Amount");
 AssertEqual(32568.00m, resIgst.TotalAmount, "IGST TotalAmount");
 AssertEqual("Thirty Two Thousand Five Hundred And Sixty Eight Only", resIgst.AmountInWords, "IGST Words");
 
+// 2c. Lump-sum item with blank/0 Quantity (e.g. Freight Charges = 4800)
+var resFreight = calc.Calculate(new[]
+{
+    new UpsertInvoiceItemDto { SerialNumber = "1.", Particulars = "MS GATE", Quantity = 1010m, Unit = "Kg", Rate = 132m },
+    new UpsertInvoiceItemDto { SerialNumber = "2.", Particulars = "Freight Charges", Quantity = 0m, Unit = "", Rate = 4800m }
+}, InvoiceCalculationService.TaxTypeSgstCgst, 9m, 9m);
+
+AssertEqual(138120.00m, resFreight.Subtotal, "Freight Subtotal");
+AssertEqual(4800.00m, resFreight.Items[1].Amount, "Freight Lump-Sum Amount");
+AssertEqual(string.Empty, IndianFormatHelper.FormatQuantity(resFreight.Items[1].Quantity, resFreight.Items[1].Unit), "Freight Blank Qty Display");
+AssertEqual(162982.00m, resFreight.TotalAmount, "Freight TotalAmount");
+
 // 3. PDF & DOCX Generation
 var template = new MasterTemplate
 {

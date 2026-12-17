@@ -54,6 +54,7 @@ export function formatIndianCurrency(value: number): string {
 export function formatQuantity(qty: number | '', unit: string): string {
   if (qty === '' || Number.isNaN(Number(qty))) return '';
   const num = Number(qty);
+  if (num <= 0) return '';
   const qtyText = Number.isInteger(num) ? String(num) : String(Number(num.toFixed(3)));
   return unit.trim() ? `${qtyText} ${unit.trim()}` : qtyText;
 }
@@ -143,9 +144,11 @@ export function calculateInvoiceTotals(
   const safeIgst = Math.min(100, Math.max(0, round2(Number(igstRate) || 0)));
 
   const itemAmounts = items.map((item) => {
-    const qty = Math.max(0, Number(item.quantity) || 0);
     const rate = Math.max(0, Number(item.rate) || 0);
-    return round2(qty * rate);
+    const qtyNum = Number(item.quantity);
+    const hasQty = item.quantity !== '' && Number.isFinite(qtyNum) && qtyNum > 0;
+    const effectiveQty = hasQty ? qtyNum : 1;
+    return round2(effectiveQty * rate);
   });
 
   const subtotal = round2(itemAmounts.reduce((acc, a) => acc + a, 0));

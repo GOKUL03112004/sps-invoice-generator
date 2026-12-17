@@ -25,6 +25,9 @@ public static class IndianFormatHelper
 
     public static string FormatQuantity(decimal qty, string? unit)
     {
+        if (qty <= 0m)
+            return string.Empty;
+
         var qtyStr = qty == Math.Truncate(qty)
             ? qty.ToString("0", CultureInfo.InvariantCulture)
             : qty.ToString("0.###", CultureInfo.InvariantCulture);

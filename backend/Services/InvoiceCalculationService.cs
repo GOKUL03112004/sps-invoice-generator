@@ -34,7 +34,8 @@ public class InvoiceCalculationService
         {
             var qty = Math.Max(0m, Math.Round(raw.Quantity, 3, MidpointRounding.AwayFromZero));
             var rate = Math.Max(0m, Math.Round(raw.Rate, 2, MidpointRounding.AwayFromZero));
-            var amount = Math.Round(qty * rate, 2, MidpointRounding.AwayFromZero);
+            var effectiveQty = qty > 0m ? qty : 1m;
+            var amount = Math.Round(effectiveQty * rate, 2, MidpointRounding.AwayFromZero);
 
             var serial = string.IsNullOrWhiteSpace(raw.SerialNumber)
                 ? $"{index}."
